@@ -5,17 +5,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD TOP UP SM FIX</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px;background:#17233e;border-bottom:3px solid #00d9ff}
+header{text-align:center;padding:25px;background:#17233e;border-bottom:4px solid #00d9ff}
 h1,h2{color:#00d9ff}
-main{max-width:480px;margin:25px auto;padding:15px}
-.card{background:#17233e;padding:20px;border-radius:18px;margin-bottom:20px}
-.price{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #34445e}
-input,select{width:100%;padding:15px;margin:9px 0;border:0;border-radius:9px;font-size:16px}
-button{width:100%;padding:15px;background:#00d9ff;color:#06111f;border:0;border-radius:9px;font-weight:bold;font-size:17px;margin-top:12px}
-footer{text-align:center;color:#aaa;padding:25px}
+main{max-width:480px;margin:25px auto;padding:0 15px}
+.card{background:#17233e;padding:20px;border-radius:25px;margin-bottom:25px}
+.price{display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #445}
+input,select{width:100%;padding:16px;margin:10px 0;border:0;border-radius:12px;font-size:17px}
+button{width:100%;padding:16px;background:#00d9ff;border:0;border-radius:12px;font-size:18px;font-weight:bold;margin-top:12px}
+.pay{background:#263653;padding:14px;border-radius:12px;margin:10px 0}
+footer{text-align:center;color:#aaa;padding:30px}
 </style>
 </head>
 <body>
@@ -24,55 +26,89 @@ footer{text-align:center;color:#aaa;padding:25px}
 <p>Free Fire Diamond Top Up</p>
 </header>
 <main>
-<div class="card">
+<section class="card">
 <h2>💎 Diamond Packages</h2>
-<div class="price"><span>25 Diamonds</span><b>৳25</b></div>
-<div class="price"><span>50 Diamonds</span><b>৳40</b></div>
-<div class="price"><span>115 Diamonds</span><b>৳80</b></div>
-<div class="price"><span>240 Diamonds</span><b>৳160</b></div>
-<div class="price"><span>610 Diamonds</span><b>৳400</b></div>
-</div>
-<div class="card">
+<div class="price"><span>25 Diamonds</span><b>৳ 25</b></div>
+<div class="price"><span>50 Diamonds</span><b>৳ 40</b></div>
+<div class="price"><span>115 Diamonds</span><b>৳ 80</b></div>
+<div class="price"><span>240 Diamonds</span><b>৳ 160</b></div>
+<div class="price"><span>610 Diamonds</span><b>৳ 400</b></div>
+</section>
+
+<section class="card">
 <h2>🛒 Place Your Order</h2>
 <form id="orderForm">
 <input id="uid" placeholder="Free Fire Player UID" required>
 <input id="phone" placeholder="আপনার মোবাইল নম্বর" required>
 <select id="package" required>
 <option value="">Diamond Package নির্বাচন করুন</option>
-<option>25 Diamonds - ৳25</option>
-<option>50 Diamonds - ৳40</option>
-<option>115 Diamonds - ৳80</option>
-<option>240 Diamonds - ৳160</option>
-<option>610 Diamonds - ৳400</option>
+<option value="25 Diamonds - ৳25">25 Diamonds - ৳25</option>
+<option value="50 Diamonds - ৳40">50 Diamonds - ৳40</option>
+<option value="115 Diamonds - ৳80">115 Diamonds - ৳80</option>
+<option value="240 Diamonds - ৳160">240 Diamonds - ৳160</option>
+<option value="610 Diamonds - ৳400">610 Diamonds - ৳400</option>
 </select>
 <select id="payment" required>
 <option value="">Payment Method</option>
-<option>bKash</option>
-<option>Nagad</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
 </select>
-<input id="trx" placeholder="Transaction ID (TrxID)" required>
-<button type="submit">Submit Order</button>
-</form>
-<div id="message"></div>
+<div class="pay">
+<b>পেমেন্ট নম্বর:</b>
+<h2 id="payNumber">01799255696</h2>
+<button type="button" onclick="copyNumber()">নম্বর কপি করুন</button>
 </div>
+<input id="trx" placeholder="Transaction ID (TrxID)" required>
+<button type="submit" id="submitBtn">Submit Order</button>
+</form>
+<p id="message"></p>
+</section>
 </main>
 <footer>© 2026 BD TOP UP SM FIX</footer>
+
 <script>
-document.getElementById("orderForm").addEventListener("submit",function(e){
-e.preventDefault();
-const order={
-uid:document.getElementById("uid").value,
-phone:document.getElementById("phone").value,
-package:document.getElementById("package").value,
-payment:document.getElementById("payment").value,
-trx:document.getElementById("trx").value
-};
-const text="New Diamond Order\n"+JSON.stringify(order,null,2);
-const btn=document.createElement("button");
-btn.textContent="WhatsApp-এ অর্ডার পাঠান";
-btn.onclick=()=>window.open("https://wa.me/8801799255696?text="+encodeURIComponent(text),"_blank");
-document.getElementById("message").innerHTML="অর্ডার পাঠাতে নিচের বাটনে চাপ দিন।";
-document.getElementById("message").appendChild(btn);
+const SUPABASE_URL = "https://gbtcnrxsmwnmtcwxwkhp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4iEr46siJ8CUTjnGz6sm9Q_tVtXniZD";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+function copyNumber(){
+ navigator.clipboard.writeText("01799255696")
+ .then(()=>alert("Payment number copied!"))
+ .catch(()=>alert("নম্বর: 01799255696"));
+}
+
+document.getElementById("payment").addEventListener("change",function(){
+ document.getElementById("payNumber").textContent="01799255696";
+});
+
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const btn=document.getElementById("submitBtn");
+ const msg=document.getElementById("message");
+ btn.disabled=true;
+ btn.textContent="Submitting...";
+ const order={
+  uid:document.getElementById("uid").value.trim(),
+  phone:document.getElementById("phone").value.trim(),
+  package:document.getElementById("package").value,
+  payment_method:document.getElementById("payment").value,
+  trx_id:document.getElementById("trx").value.trim()
+ };
+ const {error}=await db.from("orders").insert([order]);
+ btn.disabled=false;
+ btn.textContent="Submit Order";
+ if(error){
+  msg.textContent="অর্ডার জমা হয়নি। আবার চেষ্টা করুন: "+error.message;
+  return;
+ }
+ const text="নতুন Diamond Order%0AUID: "+encodeURIComponent(order.uid)+
+ "%0APhone: "+encodeURIComponent(order.phone)+
+ "%0APackage: "+encodeURIComponent(order.package)+
+ "%0APayment: "+encodeURIComponent(order.payment_method)+
+ "%0ATrxID: "+encodeURIComponent(order.trx_id);
+ window.open("https://wa.me/8801799255696?text="+text,"_blank");
+ msg.textContent="অর্ডার ডেটাবেজে জমা হয়েছে। WhatsApp-এ পাঠিয়ে দিন।";
+ this.reset();
 });
 </script>
 </body>
