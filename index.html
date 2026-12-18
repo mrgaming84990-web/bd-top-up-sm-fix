@@ -3,21 +3,19 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BD TOP UP SM FIX</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{background:#151e35;padding:22px;text-align:center;border-bottom:2px solid #00d9ff}
-h1{color:#00e5ff;margin:0}
-header p{color:#cbd5e1}
+header{text-align:center;padding:25px;background:#17233e;border-bottom:3px solid #00d9ff}
+h1,h2{color:#00d9ff}
 main{max-width:480px;margin:25px auto;padding:15px}
-.card{background:#17233e;padding:20px;border-radius:15px;margin-bottom:18px}
-h2{color:#00e5ff}
-input,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
-button{width:100%;padding:14px;background:#00d9ff;color:#06111f;border:0;border-radius:8px;font-weight:bold;font-size:17px;margin-top:12px}
-.price{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #34445e}
-footer{text-align:center;color:#94a3b8;padding:25px}
+.card{background:#17233e;padding:20px;border-radius:18px;margin-bottom:20px}
+.price{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #34445e}
+input,select{width:100%;padding:15px;margin:9px 0;border:0;border-radius:9px;font-size:16px}
+button{width:100%;padding:15px;background:#00d9ff;color:#06111f;border:0;border-radius:9px;font-weight:bold;font-size:17px;margin-top:12px}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 <body>
@@ -28,11 +26,11 @@ footer{text-align:center;color:#94a3b8;padding:25px}
 <main>
 <div class="card">
 <h2>💎 Diamond Packages</h2>
-<div class="price"><span>25 Diamonds</span><b>৳ 25</b></div>
-<div class="price"><span>50 Diamonds</span><b>৳ 40</b></div>
-<div class="price"><span>115 Diamonds</span><b>৳ 80</b></div>
-<div class="price"><span>240 Diamonds</span><b>৳ 160</b></div>
-<div class="price"><span>610 Diamonds</span><b>৳ 400</b></div>
+<div class="price"><span>25 Diamonds</span><b>৳25</b></div>
+<div class="price"><span>50 Diamonds</span><b>৳40</b></div>
+<div class="price"><span>115 Diamonds</span><b>৳80</b></div>
+<div class="price"><span>240 Diamonds</span><b>৳160</b></div>
+<div class="price"><span>610 Diamonds</span><b>৳400</b></div>
 </div>
 <div class="card">
 <h2>🛒 Place Your Order</h2>
@@ -55,7 +53,7 @@ footer{text-align:center;color:#94a3b8;padding:25px}
 <input id="trx" placeholder="Transaction ID (TrxID)" required>
 <button type="submit">Submit Order</button>
 </form>
-<p id="message"></p>
+<div id="message"></div>
 </div>
 </main>
 <footer>© 2026 BD TOP UP SM FIX</footer>
@@ -70,10 +68,10 @@ payment:document.getElementById("payment").value,
 trx:document.getElementById("trx").value
 };
 const text="New Diamond Order\n"+JSON.stringify(order,null,2);
-document.getElementById("message").innerHTML="অর্ডারের তথ্য তৈরি হয়েছে। নিচের WhatsApp বাটনে পাঠান।";
 const btn=document.createElement("button");
 btn.textContent="WhatsApp-এ অর্ডার পাঠান";
-btn.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+btn.onclick=()=>window.open("https://wa.me/8801799255696?text="+encodeURIComponent(text),"_blank");
+document.getElementById("message").innerHTML="অর্ডার পাঠাতে নিচের বাটনে চাপ দিন।";
 document.getElementById("message").appendChild(btn);
 });
 </script>
