@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD TOP UP SM FIX</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{background:#151e35;padding:22px;text-align:center;border-bottom:2px solid #00d9ff}
+h1{color:#00e5ff;margin:0}
+header p{color:#cbd5e1}
+main{max-width:480px;margin:25px auto;padding:15px}
+.card{background:#17233e;padding:20px;border-radius:15px;margin-bottom:18px}
+h2{color:#00e5ff}
+input,select{width:100%;padding:13px;margin:8px 0;border:0;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;background:#00d9ff;color:#06111f;border:0;border-radius:8px;font-weight:bold;font-size:17px;margin-top:12px}
+.price{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid #34445e}
+footer{text-align:center;color:#94a3b8;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>BD TOP UP SM FIX</h1>
+<p>Free Fire Diamond Top Up</p>
+</header>
+<main>
+<div class="card">
+<h2>💎 Diamond Packages</h2>
+<div class="price"><span>25 Diamonds</span><b>৳ 25</b></div>
+<div class="price"><span>50 Diamonds</span><b>৳ 40</b></div>
+<div class="price"><span>115 Diamonds</span><b>৳ 80</b></div>
+<div class="price"><span>240 Diamonds</span><b>৳ 160</b></div>
+<div class="price"><span>610 Diamonds</span><b>৳ 400</b></div>
+</div>
+<div class="card">
+<h2>🛒 Place Your Order</h2>
+<form id="orderForm">
+<input id="uid" placeholder="Free Fire Player UID" required>
+<input id="phone" placeholder="আপনার মোবাইল নম্বর" required>
+<select id="package" required>
+<option value="">Diamond Package নির্বাচন করুন</option>
+<option>25 Diamonds - ৳25</option>
+<option>50 Diamonds - ৳40</option>
+<option>115 Diamonds - ৳80</option>
+<option>240 Diamonds - ৳160</option>
+<option>610 Diamonds - ৳400</option>
+</select>
+<select id="payment" required>
+<option value="">Payment Method</option>
+<option>bKash</option>
+<option>Nagad</option>
+</select>
+<input id="trx" placeholder="Transaction ID (TrxID)" required>
+<button type="submit">Submit Order</button>
+</form>
+<p id="message"></p>
+</div>
+</main>
+<footer>© 2026 BD TOP UP SM FIX</footer>
+<script>
+document.getElementById("orderForm").addEventListener("submit",function(e){
+e.preventDefault();
+const order={
+uid:document.getElementById("uid").value,
+phone:document.getElementById("phone").value,
+package:document.getElementById("package").value,
+payment:document.getElementById("payment").value,
+trx:document.getElementById("trx").value
+};
+const text="New Diamond Order\n"+JSON.stringify(order,null,2);
+document.getElementById("message").innerHTML="অর্ডারের তথ্য তৈরি হয়েছে। নিচের WhatsApp বাটনে পাঠান।";
+const btn=document.createElement("button");
+btn.textContent="WhatsApp-এ অর্ডার পাঠান";
+btn.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+document.getElementById("message").appendChild(btn);
+});
+</script>
+</body>
+</html>
