@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BD TOP UP SM FIX - Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial;background:#101827;color:white;padding:18px}
+.box{max-width:700px;margin:auto;background:#1e293b;padding:20px;border-radius:12px}
+input,button{width:100%;padding:13px;margin:8px 0;border:0;border-radius:7px;box-sizing:border-box}
+button{background:#16a34a;color:white;font-weight:bold}
+.order{background:#334155;padding:13px;margin:12px 0;border-radius:8px;overflow-wrap:anywhere}
+small{color:#cbd5e1}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>BD TOP UP SM FIX</h2>
+<h3>Admin Panel</h3>
+
+<div id="login">
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+</div>
+
+<div id="panel" hidden>
+<button onclick="loadOrders()">Refresh Orders</button>
+<button onclick="logout()" style="background:#dc2626">Logout</button>
+<div id="orders">অর্ডার লোড হচ্ছে...</div>
+</div>
+<p id="message"></p>
+</div>
+
+<script>
+const db = supabase.createClient(
+'https://gbtcnrxsmwnmtcwxwkhp.supabase.co',
+'sb_publishable_4iEr46siJ8CUTjnGz6sm9Q_tVtXniZD'
+);
+
+const message = document.getElementById('message');
+
+async function login(){
+ message.textContent='লগইন হচ্ছে...';
+ const {data,error}=await db.auth.signInWithPassword({
+  email:document.getElementById('email').value.trim(),
+  password:document.getElementById('password').value
+ });
+ if(error){message.textContent='Login Error: '+error.message;return;}
+ showPanel();
+}
+
+function showPanel(){
+ document.getElementById('login').hidden=true;
+ document.getElementById('panel').hidden=false;
+ loadOrders();
+}
+
+async function loadOrders(){
+ const area=document.getElementById('orders');
+ area.textContent='অর্ডার লোড হচ্ছে...';
+ const {data,error}=await db.from('orders')
+  .select('*').order('created_at',{ascending:false});
+ if(error){area.textContent='Error: '+error.message;return;}
+ if(!data.length){area.textContent='কোনো অর্ডার নেই।';return;}
+ area.innerHTML='';
+ data.forEach(o=>{
+  const div=document.createElement('div');
+  div.className='order';
+  const title=document.createElement('b');
+  title.textContent='Order: '+o.id;
+  div.appendChild(title);
+  const details=document.createElement('p');
+  details.textContent='UID: '+o.uid+
+   '\nPhone: '+o.phone+
+   '\nPackage: '+o.package+
+   '\nPayment: '+o.payment_method+
+   '\nTrxID: '+o.trx_id+
+   '\nStatus: '+o.status;
+  details.style.whiteSpace='pre-line';
+  div.appendChild(details);
+  const btn=document.createElement('button');
+  btn.textContent='Mark Complete';
+  btn.onclick=()=>updateOrder(o.id);
+  div.appendChild(btn);
+  area.appendChild(div);
+ });
+}
+
+async function updateOrder(id){
+ const {error}=await db.from('orders')
+  .update({status:'Complete'}).eq('id',id);
+ if(error){message.textContent='Update Error: '+error.message;return;}
+ message.textContent='Order Complete করা হয়েছে।';
+ loadOrders();
+}
+
+async function logout(){
+ await db.auth.signOut();
+ document.getElementById('login').hidden=false;
+ document.getElementById('panel').hidden=true;
+ message.textContent='Logout হয়েছে।';
+}
+
+db.auth.getSession().then(({data})=>{
+ if(data.session) showPanel();
+});
+</script>
+</body>
+</html>
